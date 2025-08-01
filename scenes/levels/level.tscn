@@ -1,0 +1,38 @@
+[gd_scene load_steps=7 format=3 uid="uid://dhimgsesnqjel"]
+
+[ext_resource type="PackedScene" uid="uid://bcjqbk1stbvhu" path="res://scenes/entities/car.tscn" id="1_377w7"]
+[ext_resource type="Texture2D" uid="uid://cbwjsekype7bq" path="res://resources/grid_texture.png" id="1_bovvr"]
+
+[sub_resource type="Environment" id="Environment_377w7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ftxyw"]
+size = Vector3(200, 2, 200)
+
+[sub_resource type="BoxMesh" id="BoxMesh_377w7"]
+size = Vector3(200, 2, 200)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_377w7"]
+albedo_texture = ExtResource("1_bovvr")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+
+[node name="Level" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_377w7")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Ground" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("BoxShape3D_ftxyw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("BoxMesh_377w7")
+surface_material_override/0 = SubResource("StandardMaterial3D_377w7")
+
+[node name="VehicleBody3D" parent="." instance=ExtResource("1_377w7")]
